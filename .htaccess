@@ -1,0 +1,24 @@
+RewriteEngine On
+
+# =========================
+# REMOVE .php FROM URL (SEO)
+# =========================
+RewriteCond %{THE_REQUEST} \s/([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# =========================
+# CLIENT DYNAMIC PAGE
+# =========================
+RewriteRule ^client/([a-zA-Z0-9-]+)/?$ client.php?slug=$1 [L,QSA]
+
+# =========================
+# BLOG DYNAMIC PAGE
+# =========================
+RewriteRule ^blog/([a-zA-Z0-9-]+)/?$ singleblog.php?slug=$1 [L,QSA]
+
+# =========================
+# LOAD .php FILE INTERNALLY
+# =========================
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^/]+)/?$ $1.php [L]
